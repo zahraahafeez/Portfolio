@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahraa Hafeez — YouTube Automation Portfolio</title>
+<meta name="description" content="Zahraa Hafeez — AI content creator building YouTube channels with AI: scripts, AI visuals, image-to-video animation, voiceover, editing and Shorts.">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Zahraa Hafeez — YouTube Automation Portfolio">
+<meta property="og:description" content="AI-made YouTube stories and Shorts across two channels.">
+<meta property="og:image" content="yt/tiger.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0c'/%3E%3Cpath d='M26 21v22l18-11z' fill='%23ff3b4e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Zahraa Hafeez","jobTitle":"AI Content Creator","email":"mailto:zahraaha7eez@gmail.com","sameAs":["https://www.youtube.com/@PawVeraStories","https://www.youtube.com/@ZahraaHafeezz","https://www.fiverr.com/xahraahafeez"]}</script>
+<style>
+/* VOICE: calm, confident, elite — a young creator presented like a studio showreel
+   IDEA: a YouTube studio dashboard at night: the thumbnails are the hero, words stay short
+   PICTURE: hero collage of her real thumbnails (episode card + two Shorts) over a slow thumbnail marquee
+   COLOUR and TYPE: near-black #0a0a0c, white ink, one accent — play-button red #ff3b4e; Manrope + Inter
+   LAYOUT: floating nav, hero, marquee, then card grids per section; single column on phones */
+:root{color-scheme:dark;--bg:#0a0a0c;--ink:#f5f5f7;--muted:#9b9ba6;--dim:#6c6c76;--card:#131317;--card2:#18181d;--line:#ffffff12;--red:#ff3b4e;--r:20px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.025em}
+h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1180px;margin:0 auto}
+.band{position:relative;padding:clamp(70px,8vw,120px) max(5vw,18px);overflow-x:clip}
+.label{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:14px}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.head{margin-bottom:40px;display:grid;gap:12px}
+.head p{color:var(--muted);max-width:56ch}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:8px}
+/* nav */
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(94vw,860px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px;padding:0 8px 0 20px;border-radius:999px;background:#131317d9;backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line)}
+.logo{font:800 17px Manrope,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--red)}
+nav ul{display:flex;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:9px 13px;border-radius:999px;font-size:14px;color:var(--muted);transition:.2s}
+nav ul a:hover{color:var(--ink);background:#ffffff0d}
+nav .cta{padding:10px 16px;border-radius:999px;background:var(--ink);color:#0a0a0c;font-weight:600;font-size:14px}
+@media(max-width:760px){nav ul .x,nav .cta{display:none}nav ul a{padding:8px 9px;font-size:13px}nav{padding-left:16px}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 15px Inter,sans-serif;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer;border:1px solid transparent}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 10px 34px #ff3b4e40}
+.btn.red:hover{transform:translateY(-2px);box-shadow:0 14px 40px #ff3b4e60}
+.btn.line{border-color:#ffffff26;color:var(--ink)}
+.btn.line:hover{background:#ffffff0d;transform:translateY(-2px)}
+/* hero */
+#home{padding-top:clamp(130px,14vw,170px);padding-bottom:40px}
+.glowbg{position:absolute;width:780px;height:780px;right:-200px;top:-180px;background:radial-gradient(circle,#ff3b4e2e,transparent 62%);pointer-events:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,70px);align-items:center}
+.hero h1{font-size:clamp(46px,7vw,84px);font-weight:800;letter-spacing:-.045em;line-height:.98}
+.role{font:600 clamp(17px,1.8vw,19px) Manrope,sans-serif;color:var(--ink);margin:20px 0 10px}
+.role span{color:var(--red)}
+.hero .sub{color:var(--muted);font-size:17px;max-width:44ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stats{display:flex;gap:clamp(20px,3vw,40px);margin-top:40px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+.stats b{display:block;font:800 26px Manrope,sans-serif;letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--muted)}
+.collage{position:relative;aspect-ratio:1/.92}
+.collage>*{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px #000c,0 0 0 1px #ffffff14;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.collage .main{left:0;top:14%;width:78%;z-index:2}
+.collage .s1{right:0;top:0;width:30%;transform:rotate(4deg)}
+.collage .s2{right:6%;bottom:0;width:30%;z-index:3;transform:rotate(-3deg)}
+.collage:hover .s1{transform:rotate(7deg) translate(10px,-8px)}
+.collage:hover .s2{transform:rotate(-6deg) translate(10px,8px)}
+.collage:hover .main{transform:scale(1.02)}
+.chip{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:#0a0a0cc9;backdrop-filter:blur(8px)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.bigplay{position:absolute;left:50%;top:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 10px #ff3b4e33}
+.bigplay svg{fill:#fff;stroke:none;width:24px;height:24px;margin-left:3px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.collage{max-width:520px;width:100%;margin:10px auto 0}}
+/* marquee */
+.marquee{overflow:hidden;padding:30px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:scroll 50s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track img{height:132px;width:auto;border-radius:12px;box-shadow:0 0 0 1px #ffffff12;opacity:.78;transition:opacity .3s}
+.track img:hover{opacity:1}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* cards */
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),#ffffff10,transparent 55%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:1}
+.card:hover{transform:translateY(-5px);border-color:#ffffff26}
+.card:hover::before{opacity:1}
+.ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#ff3b4e14;color:var(--red);border:1px solid #ff3b4e2e}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,70px);align-items:center}
+.photo{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px #000c,0 0 0 1px #ffffff14;max-width:380px}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#0a0a0cb0)}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.photo:hover img{transform:scale(1.04)}
+.photo span{position:absolute;left:16px;bottom:14px;z-index:1;font:700 15px Manrope,sans-serif}
+.photo span small{display:block;font:500 12px Inter,sans-serif;color:#ffffffb0}
+.photo-wrap{position:relative}
+.photo-wrap::before{content:"";position:absolute;inset:8% -6% -6% 8%;max-width:380px;background:radial-gradient(circle,#ff3b4e40,transparent 70%);filter:blur(30px)}
+.about .copy{margin-top:18px}
+.about .big{font:600 clamp(22px,2.6vw,28px)/1.35 Manrope,sans-serif;letter-spacing:-.015em}
+.about .big em{font-style:normal;color:var(--red)}
+.about .copy{color:var(--muted);font-size:16px;display:grid;gap:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tags span{font-size:13px;font-weight:500;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.photo{max-width:320px;margin:0 auto}}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.skill{padding:26px 22px 24px;display:grid;gap:14px;align-content:start}
+.skill p{color:var(--muted);font-size:14px;line-height:1.55}
+@media(max-width:980px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.skills{grid-template-columns:minmax(0,1fr)}}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px;counter-reset:p}
+.step{padding:20px 18px;background:var(--card2);border:1px solid var(--line);border-radius:16px;position:relative}
+.step::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:1px;background:#ffffff30}
+.step:last-child::after{display:none}
+.step h3{font-size:15px;margin:12px 0 6px}
+.step p{font-size:13px;color:var(--muted)}
+.step .ico{width:38px;height:38px;border-radius:11px}
+.step .ico svg{width:18px;height:18px}
+@media(max-width:980px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.step::after{display:none}}
+@media(max-width:520px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.app{padding:22px;display:flex;align-items:center;gap:16px}
+.app .logo2{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font:800 20px Manrope,sans-serif;color:#fff;flex:none;background:var(--g);box-shadow:0 10px 26px -8px var(--s)}
+.app h3{font-size:16px}
+.app p{font-size:13px;color:var(--muted)}
+@media(max-width:980px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.apps{grid-template-columns:minmax(0,1fr)}}
+/* channels */
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ch{display:block}
+.ch .strip{display:grid;grid-template-columns:1.78fr 1fr 1fr;grid-template-rows:180px;gap:4px;height:180px;overflow:hidden}
+.ch .strip img{width:100%;height:100%;object-fit:cover}
+.chb{display:flex;align-items:center;gap:16px;padding:20px 22px 22px;position:relative;z-index:2}
+.chb .lg{width:76px;height:76px;border-radius:50%;margin-top:-58px;border:4px solid var(--card);background:#fff;overflow:hidden;flex:none}
+.chb .lg img{width:100%;height:100%;object-fit:cover}
+.chb h3{font-size:21px}
+.chb p{font-size:14px;color:var(--muted)}
+.chb .go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid #ffffff26;transition:.25s;flex:none}
+.ch:hover .go{background:var(--red);border-color:var(--red)}
+.ch .meta{display:flex;gap:18px;padding:0 22px 22px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ch .meta b{color:var(--ink);font-weight:600}
+@media(max-width:820px){.chs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.chb{flex-wrap:wrap}.chb .go{margin-left:0}}
+/* videos */
+.feat{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+.vid{display:block;width:100%;padding:0;border:0;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.vid .im{position:relative;overflow:hidden;aspect-ratio:16/9}
+.vid.v .im{aspect-ratio:9/16}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vid:hover img{transform:scale(1.05)}
+.vid .pl{position:absolute;left:50%;top:50%;translate:-50% -50%;width:60px;height:60px;border-radius:50%;background:#0a0a0cb3;backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid #ffffff33;transition:.3s;z-index:2}
+.vid:hover .pl{background:var(--red);border-color:var(--red);scale:1.08}
+.vid .pl svg{fill:#fff;stroke:none;width:22px;height:22px;margin-left:3px}
+.vid .info{padding:16px 18px 18px;position:relative;z-index:2}
+.vid .info small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.vid .info b{font:700 16px/1.3 Manrope,sans-serif}
+.side{display:grid;gap:18px}
+.shorts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}.shorts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* books */
+.books{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.book{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding:20px;align-items:center}
+.flip{position:relative;aspect-ratio:640/905;perspective:1000px}
+.flip>div{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.book:hover .flip>div,.book.on .flip>div{transform:rotateY(180deg)}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px;backface-visibility:hidden}
+.flip .back{transform:rotateY(180deg);background:#fff}
+.book p{color:var(--muted);font-size:14px;margin-top:6px}
+.book .hint{font-size:12px;color:var(--dim);margin-top:12px}
+@media(max-width:820px){.books{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.book{grid-template-columns:110px minmax(0,1fr)}}
+/* contact */
+.contact{text-align:center}
+.contact .box{padding:clamp(40px,6vw,72px) 24px;border-radius:28px;background:radial-gradient(600px circle at 50% 0%,#ff3b4e26,transparent 70%),var(--card);border:1px solid var(--line)}
+.contact h2{margin-bottom:14px}
+.contact p{color:var(--muted);margin:0 auto 28px;max-width:46ch}
+.contact .ctas{justify-content:center}
+.links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--muted);transition:.2s}
+.links a:hover{color:var(--ink);border-color:#ffffff30}
+footer{padding:30px 18px 40px;text-align:center;color:var(--dim);font-size:13px}
+/* dialog */
+dialog{border:0;padding:0;border-radius:18px;background:#000;width:min(94vw,980px);max-width:none;color:#fff;overflow:hidden}
+dialog::backdrop{background:#000000d9;backdrop-filter:blur(6px)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 18px;background:#131317}
+.dh a{color:#fff;font-weight:600;font-size:14px}
+.x{width:42px;height:42px;border-radius:50%;border:0;background:#ffffff14;color:#fff;display:grid;place-items:center;cursor:pointer}
+.frame{position:relative;aspect-ratio:16/9}
+.frame.v{aspect-ratio:9/16;max-height:80vh;margin:0 auto}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+ <symbol id="i-yt" viewBox="0 0 24 24"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></symbol>
+ <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+ <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
+ <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+ <symbol id="i-frame" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 15l3-4 3 3 2-2 4 3"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+ <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.8 1.2 1.5 1.4 2.5"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+</svg>
+
+<header><nav aria-label="Main">
+ <a class="logo" href="#home"><i></i>Zahraa Hafeez</a>
+ <ul><li class="x"><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#tools">Tools</a></li><li><a href="#channels">Channels</a></li><li><a href="#videos">Videos</a></li></ul>
+ <a class="cta" href="#contact">Contact</a>
+</nav></header>
+
+<main>
+<section class="band" id="home">
+ <span class="glowbg"></span>
+ <div class="wrap hero">
+  <div class="rv">
+   <h1>Zahraa Hafeez</h1>
+   <p class="role">AI Content Creator <span>·</span> YouTube Automation</p>
+   <p class="sub">I build YouTube channels with AI — from story and visuals to voice, edit and upload.</p>
+   <div class="ctas">
+    <a class="btn red" href="#videos">Watch my work</a>
+    <a class="btn line" href="#channels">My channels</a>
+   </div>
+   <div class="stats">
+    <div><b>2</b><span>YouTube channels</span></div>
+    <div><b>70</b><span>videos published</span></div>
+    <div><b>9:16 + 16:9</b><span>Shorts &amp; long-form</span></div>
+   </div>
+  </div>
+  <div class="collage rv" aria-hidden="true">
+   <div class="main"><img src="yt/tiger.jpg" alt="" width="640" height="360"><span class="chip">Episode series</span><span class="bigplay"><svg class="i"><use href="#i-play"/></svg></span></div>
+   <div class="s1"><img src="yt/puppy.jpg" alt="" width="405" height="720"></div>
+   <div class="s2"><img src="yt/turtle.jpg" alt="" width="405" height="720"></div>
+  </div>
+ </div>
+ <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <div class="photo-wrap rv"><div class="photo"><img src="img/zahraa.jpg" alt="Zahraa Hafeez" width="600" height="750"><span>Zahraa Hafeez<small>AI Content Creator</small></span></div></div>
+  <div class="rv">
+   <p class="label">About</p>
+   <p class="big">A student creator who turns ideas into <em>finished YouTube videos</em> using AI tools.</p>
+   <div class="copy">
+    <p>I run two channels: PawVera Stories for cinematic animal-rescue stories, and mini_storyzz for kids' stories, comedy and quiz Shorts.</p>
+    <p>I handle the whole process myself and I'm looking for an internship where I can learn from a real YouTube automation team.</p>
+    <div class="tags"><span>Faceless channels</span><span>AI storytelling</span><span>Shorts</span><span>Episode series</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="skills" style="padding-top:0">
+ <div class="wrap">
+  <div class="head rv"><p class="label">Skills</p><h2>What I can do</h2></div>
+  <div class="skills" id="skillGrid"></div>
+  <div class="head rv" style="margin:70px 0 0"><h3 style="font-size:22px">My video pipeline</h3><p>How one video goes from idea to upload.</p></div>
+  <div class="pipe" id="pipe"></div>
+ </div>
+</section>
+
+<section class="band" id="tools" style="padding-top:0">
+ <div class="wrap">
+  <div class="head rv"><p class="label">Tools</p><h2>Apps I use</h2></div>
+  <div class="apps" id="appGrid"></div>
+ </div>
+</section>
+
+<section class="band" id="channels" style="padding-top:0">
+ <div class="wrap">
+  <div class="head rv"><p class="label">Channels</p><h2>My YouTube channels</h2></div>
+  <div class="chs">
+   <a class="ch card rv" href="https://www.youtube.com/@PawVeraStories" target="_blank" rel="noopener">
+    <div class="strip"><img src="yt/wrongturn.jpg" alt="" loading="lazy"><img src="yt/hedgehog.jpg" alt="" loading="lazy"><img src="yt/camping.jpg" alt="" loading="lazy"></div>
+    <div class="chb"><span class="lg"><img src="yt/pawvera-logo.jpg" alt="PawVera Stories logo" width="300" height="300"></span><div><h3>PawVera Stories</h3><p>@PawVeraStories</p></div><span class="go">Visit <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></div>
+    <div class="meta"><span><b>13</b> videos</span><span>Animal rescue · Wildlife · Camping</span><span>Rescue Patrol series</span></div>
+   </a>
+   <a class="ch card rv" href="https://www.youtube.com/@ZahraaHafeezz" target="_blank" rel="noopener">
+    <div class="strip"><img src="yt/potato.jpg" alt="" loading="lazy"><img src="yt/dua.jpg" alt="" loading="lazy" style="object-position:70% 50%"><img src="yt/cleaners.jpg" alt="" loading="lazy" style="object-position:45% 50%"></div>
+    <div class="chb"><span class="lg"><img src="yt/mini-logo.jpg" alt="mini_storyzz logo" width="300" height="300"></span><div><h3>mini_storyzz</h3><p>@ZahraaHafeezz</p></div><span class="go">Visit <svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></div>
+    <div class="meta"><span><b>57</b> videos</span><span>Kids stories · Comedy · Quiz Shorts</span></div>
+   </a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="videos" style="padding-top:0">
+ <div class="wrap">
+  <div class="head rv"><p class="label">Videos</p><h2>Featured work</h2><p>Click any video to watch it here.</p></div>
+  <div class="feat">
+   <button class="vid card rv" data-id="MTETKWX5eZY"><div class="im"><img src="yt/tiger.jpg" alt="" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></div><div class="info"><small>PawVera Stories · Episode 1</small><b>Finding an Injured Mother Tiger and Her Cub</b></div></button>
+   <div class="side">
+    <button class="vid card rv" data-id="zCDxNVYESbQ"><div class="im"><img src="yt/wrongturn.jpg" alt="" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></div><div class="info"><small>PawVera Stories · 8 min story</small><b>Wrong Turn in the Deep Wild</b></div></button>
+    <button class="vid card rv" data-id="0XrBJdl5m3I"><div class="im"><img src="yt/potato.jpg" alt="" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></div><div class="info"><small>mini_storyzz · Kids story</small><b>Poor Potato Becomes a King!</b></div></button>
+   </div>
+  </div>
+  <div class="shorts" id="shorts"></div>
+ </div>
+</section>
+
+<section class="band" id="books" style="padding-top:0">
+ <div class="wrap">
+  <div class="head rv"><p class="label">Also made</p><h2>Digital coloring books</h2></div>
+  <div class="books">
+   <div class="book card rv" tabindex="0"><div class="flip"><div><img src="img/halloween-cover.jpg" alt="Cozy Halloween Coloring Book cover" width="640" height="905"><img class="back" src="img/halloween-15.jpg" alt="Inside page line art" width="640" height="905" loading="lazy"></div></div><div><h3>Cozy Halloween</h3><p>41 pages · AI illustrations turned into colour + line-art pages</p><p class="hint">Hover to look inside</p></div></div>
+   <div class="book card rv" tabindex="0"><div class="flip"><div><img src="img/milo-cover.jpg" alt="Milo's Cozy Christmas cover" width="640" height="905"><img class="back" src="img/milo-27.jpg" alt="Inside page line art" width="640" height="905" loading="lazy"></div></div><div><h3>Milo's Cozy Christmas</h3><p>41 pages · Print-ready PDF made for Etsy</p><p class="hint">Hover to look inside</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact" style="padding-top:0">
+ <div class="wrap rv"><div class="box">
+  <p class="label">Contact</p>
+  <h2>Let's work together</h2>
+  <p>Open to YouTube automation and AI content internships.</p>
+  <div class="ctas"><a class="btn red" href="mailto:zahraaha7eez@gmail.com"><svg class="i"><use href="#i-mail"/></svg>zahraaha7eez@gmail.com</a></div>
+  <div class="links">
+   <a href="https://www.youtube.com/@PawVeraStories" target="_blank" rel="noopener"><svg class="i" style="width:17px;height:17px"><use href="#i-yt"/></svg>PawVera Stories</a>
+   <a href="https://www.youtube.com/@ZahraaHafeezz" target="_blank" rel="noopener"><svg class="i" style="width:17px;height:17px"><use href="#i-yt"/></svg>mini_storyzz</a>
+   <a href="https://www.fiverr.com/xahraahafeez" target="_blank" rel="noopener"><svg class="i" style="width:17px;height:17px"><use href="#i-bag"/></svg>Fiverr</a>
+  </div>
+ </div></div>
+</section>
+</main>
+<footer>© <span id="yr">2026</span> Zahraa Hafeez</footer>
+
+<dialog id="dlg" aria-label="Video player">
+ <div class="dh"><a id="dlink" href="#" target="_blank" rel="noopener">Open on YouTube ↗</a><button class="x" id="dclose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+ <div class="frame" id="frame"></div>
+</dialog>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+
+const skills=[
+ ['pen','Story & scripts','Hooks, episode plots and short moral stories written with AI.'],
+ ['image','AI image creation','Characters and scenes that stay consistent across a whole video.'],
+ ['film','Image-to-video animation','Turning still AI images into moving, cinematic shots.'],
+ ['mic','Voiceover & sound','AI voices, music and sound effects that fit the scene.'],
+ ['cut','Video editing','Cutting, captions and pacing that keep viewers watching.'],
+ ['frame','Thumbnails & titles','Bold, readable thumbnails and clear, searchable titles.'],
+ ['phone','Shorts & vertical video','9:16 content made for YouTube Shorts and TikTok.'],
+ ['flow','Channel automation','A repeatable workflow, episode series and regular uploads.']
+];
+document.getElementById('skillGrid').innerHTML=skills.map(([i,t,d])=>`<div class="skill card rv"><span class="ico">${ico(i)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+const pipe=[['bulb','Idea','Find a story people want'],['pen','Script','Write it with ChatGPT / Gemini'],['image','Visuals','Generate AI images'],['film','Animate','Image-to-video in Google Flow'],['mic','Voice & sound','ElevenLabs voice + music'],['upload','Edit & upload','CapCut, Canva thumbnail, publish']];
+document.getElementById('pipe').innerHTML=pipe.map(([i,t,d])=>`<div class="step rv"><span class="ico">${ico(i)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+const apps=[
+ ['ChatGPT','Scripts & prompts','G','linear-gradient(135deg,#10a37f,#0b7a5f)','#10a37f'],
+ ['Gemini','Ideas & AI images','G','linear-gradient(135deg,#4f8cff,#a274ff)','#6b7dff'],
+ ['Google Flow','Image-to-video','F','linear-gradient(135deg,#ff6a3d,#ffb23d)','#ff8a3d'],
+ ['ElevenLabs','Voiceover & sound','11','linear-gradient(135deg,#3a3a44,#1c1c22)','#888'],
+ ['CapCut','Video editing','C','linear-gradient(135deg,#2a2a30,#000)','#666'],
+ ['Canva','Thumbnails & design','C','linear-gradient(135deg,#00c4cc,#7d2ae8)','#3f8be0'],
+ ['TikTok','Short-form video','T','linear-gradient(135deg,#25f4ee,#fe2c55)','#fe2c55'],
+ ['Heyzine','Flipbooks','H','linear-gradient(135deg,#ff3b4e,#b3123a)','#ff3b4e']
+];
+apps[0][2]='GPT';
+document.getElementById('appGrid').innerHTML=apps.map(([n,r,l,g,s])=>`<div class="app card rv"><span class="logo2" style="--g:${g};--s:${s};font-size:${l.length>2?'15px':'20px'}">${esc(l)}</span><div><h3>${esc(n)}</h3><p>${esc(r)}</p></div></div>`).join('');
+
+const shorts=[['bm3c6grjzXk','puppy','The Little Puppy by the Road'],['1zL8Gmoiotg','turtle','This Little Turtle Needed Help!'],['UHqbYShjJP0','hedgehog','A Little Hedgehog Needed Help!'],['vx6m0gscqZw','camping','River Camping With Our Dog']];
+document.getElementById('shorts').innerHTML=shorts.map(([id,img,t])=>`<button class="vid v card rv" data-id="${id}" data-short="1"><div class="im"><img src="yt/${img}.jpg" alt="" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></div><div class="info"><small>Short · PawVera Stories</small><b>${esc(t)}</b></div></button>`).join('');
+
+const mq=['tiger','potato','wrongturn','ghibli','cleaners','dua'];
+document.getElementById('track').innerHTML=[...mq,...mq].map(n=>`<img src="yt/${n}.jpg" alt="" width="235" height="132" loading="lazy">`).join('');
+
+const dlg=document.getElementById('dlg'),frame=document.getElementById('frame');
+document.addEventListener('click',e=>{const b=e.target.closest('.vid');if(!b)return;const id=b.dataset.id,short=b.dataset.short==='1';
+ document.getElementById('dlink').href=short?`https://www.youtube.com/shorts/${id}`:`https://www.youtube.com/watch?v=${id}`;
+ frame.className='frame'+(short?' v':'');
+ frame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+ dlg.showModal()});
+document.getElementById('dclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{frame.innerHTML=''});
+
+document.querySelectorAll('.book').forEach(b=>{const t=()=>b.classList.toggle('on');b.addEventListener('click',t);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.card');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')});
+
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');obs.unobserve(t);setTimeout(()=>{t.style.transitionDelay=''},1200)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';obs.observe(el)});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
