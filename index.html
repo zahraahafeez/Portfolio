@@ -41,7 +41,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 /* nav */
 header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(94vw,860px)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px;padding:0 8px 0 20px;border-radius:999px;background:#131317d9;backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line)}
-.logo{font:800 17px Manrope,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.logo{white-space:nowrap;font:800 17px Manrope,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
 .logo i{width:9px;height:9px;border-radius:50%;background:var(--red)}
 nav ul{display:flex;list-style:none;margin:0;padding:0}
 nav ul a{display:block;padding:9px 13px;border-radius:999px;font-size:14px;color:var(--muted);transition:.2s}
@@ -57,7 +57,7 @@ nav .cta{padding:10px 16px;border-radius:999px;background:var(--ink);color:#0a0a
 /* hero */
 #home{padding-top:clamp(130px,14vw,170px);padding-bottom:40px}
 .glowbg{position:absolute;width:780px;height:780px;right:-200px;top:-180px;background:radial-gradient(circle,#ff3b4e2e,transparent 62%);pointer-events:none}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,70px);align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(30px,5vw,70px);align-items:center}
 .hero h1{font-size:clamp(46px,7vw,84px);font-weight:800;letter-spacing:-.045em;line-height:.98}
 .role{font:600 clamp(17px,1.8vw,19px) Manrope,sans-serif;color:var(--ink);margin:20px 0 10px}
 .role span{color:var(--red)}
@@ -66,6 +66,10 @@ nav .cta{padding:10px 16px;border-radius:999px;background:var(--ink);color:#0a0a
 .stats{display:flex;gap:clamp(20px,3vw,40px);margin-top:40px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
 .stats b{display:block;font:800 26px Manrope,sans-serif;letter-spacing:-.02em}
 .stats span{font-size:13px;color:var(--muted)}
+.me{display:grid;place-items:center}
+.ring{position:relative;width:clamp(240px,30vw,360px);aspect-ratio:1;border-radius:50%;padding:6px;background:conic-gradient(from 200deg,#ff3b4e,#ff3b4e33,#ffffff22,#ff3b4e);box-shadow:0 0 80px #ff3b4e33,0 30px 70px #000c;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ring:hover{transform:scale(1.03)}
+.ring img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:50%;border:6px solid var(--bg)}
 .collage{position:relative;aspect-ratio:1/.92}
 .collage>*{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px #000c,0 0 0 1px #ffffff14;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .collage .main{left:0;top:14%;width:78%;z-index:2}
@@ -78,7 +82,7 @@ nav .cta{padding:10px 16px;border-radius:999px;background:var(--ink);color:#0a0a
 .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
 .bigplay{position:absolute;left:50%;top:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 10px #ff3b4e33}
 .bigplay svg{fill:#fff;stroke:none;width:24px;height:24px;margin-left:3px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.collage{max-width:520px;width:100%;margin:10px auto 0}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.me{order:-1;justify-items:start}.ring{width:180px}}
 /* marquee */
 .marquee{overflow:hidden;padding:30px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .track{display:flex;gap:16px;width:max-content;animation:scroll 50s linear infinite}
@@ -93,7 +97,7 @@ nav .cta{padding:10px 16px;border-radius:999px;background:var(--ink);color:#0a0a
 .card:hover::before{opacity:1}
 .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#ff3b4e14;color:var(--red);border:1px solid #ff3b4e2e}
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,70px);align-items:center}
+.about{display:grid;grid-template-columns:minmax(0,1fr)}.about>div{max-width:820px}
 .photo{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px #000c,0 0 0 1px #ffffff14;max-width:380px}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#0a0a0cb0)}
 .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -247,18 +251,14 @@ dialog::backdrop{background:#000000d9;backdrop-filter:blur(6px)}
     <div><b>9:16 + 16:9</b><span>Shorts &amp; long-form</span></div>
    </div>
   </div>
-  <div class="collage rv" aria-hidden="true">
-   <div class="main"><img src="yt/tiger.jpg" alt="" width="640" height="360"><span class="chip">Episode series</span><span class="bigplay"><svg class="i"><use href="#i-play"/></svg></span></div>
-   <div class="s1"><img src="yt/puppy.jpg" alt="" width="405" height="720"></div>
-   <div class="s2"><img src="yt/turtle.jpg" alt="" width="405" height="720"></div>
-  </div>
+  <div class="me rv"><div class="ring"><img src="img/zahraa.jpg" alt="Zahraa Hafeez" width="600" height="750"></div></div>
+ </div>
  </div>
  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 </section>
 
-<section class="band" id="about">
+<section class="band" id="about" style="padding-top:clamp(50px,6vw,80px)">
  <div class="wrap about">
-  <div class="photo-wrap rv"><div class="photo"><img src="img/zahraa.jpg" alt="Zahraa Hafeez" width="600" height="750"><span>Zahraa Hafeez<small>AI Content Creator</small></span></div></div>
   <div class="rv">
    <p class="label">About</p>
    <p class="big">A student creator who turns ideas into <em>finished YouTube videos</em> using AI tools.</p>
@@ -331,9 +331,7 @@ dialog::backdrop{background:#000000d9;backdrop-filter:blur(6px)}
 
 <section class="band contact" id="contact" style="padding-top:0">
  <div class="wrap rv"><div class="box">
-  <p class="label">Contact</p>
-  <h2>Let's work together</h2>
-  <p>Open to YouTube automation and AI content internships.</p>
+  <p class="label" style="margin-bottom:22px">Contact</p>
   <div class="ctas"><a class="btn red" href="mailto:zahraaha7eez@gmail.com"><svg class="i"><use href="#i-mail"/></svg>zahraaha7eez@gmail.com</a></div>
   <div class="links">
    <a href="https://www.youtube.com/@PawVeraStories" target="_blank" rel="noopener"><svg class="i" style="width:17px;height:17px"><use href="#i-yt"/></svg>PawVera Stories</a>
